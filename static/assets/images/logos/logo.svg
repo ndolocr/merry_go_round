@@ -1,0 +1,14 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg width="420" height="100" viewBox="0 0 420 100" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .logo {
+            font-family: "Poppins", "Montserrat", Arial, sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            fill: #C1121F;
+            letter-spacing: -1px;
+        }
+    </style>
+
+    <text x="10" y="72" class="logo">Muungano</text>
+</svg>
