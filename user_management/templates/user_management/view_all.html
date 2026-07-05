@@ -1,0 +1,193 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+{% block css %} <link rel="stylesheet" href="{% static 'assets/css/pages/users.css' %}"> {% endblock %}
+
+{% block content %}
+<main class="fs-main">
+    <div class="fs-container">
+        <div class="page-header">
+            <div>
+                <div class="page-breadcrumb">
+                    Administration
+                    <i class="bi bi-chevron-right"></i>
+                    <span>User & Access Management</span>
+                </div>
+                <h1 class="page-title">User & Access Management</h1>
+                <p class="page-description">Manage system users, access permissions, departments and authentication settings.</p>
+            </div>
+
+            <div class="page-actions">
+                <a href="{% url 'users:create_user' %}" class="btn-fs btn-fs-primary" style="text-decoration: none;"> <i class="bi bi-plus-lg"></i> Create User </a>                
+            </div>
+        </div>
+
+        <!-- ==========================================================
+            USER KPIs
+        ========================================================== -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="kpi-content">
+                    <h3>146</h3>
+                    <span>Total Users</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon success">
+                    <i class="bi bi-person-check-fill"></i>
+                </div>
+
+                <div class="kpi-content">
+                    <h3>138</h3>
+                    <span>Active Users</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon danger">
+                    <i class="bi bi-person-lock"></i>
+                </div>
+
+                <div class="kpi-content">
+                    <h3>2</h3>
+                    <span>Locked Accounts</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon secondary">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+
+                <div class="kpi-content">
+                    <h3>8</h3>
+                    <span>Administrators</span>
+                </div>
+            </div>
+        </section>
+        <br>
+
+        <!-- ==========================================================
+            SEARCH
+        ========================================================== -->
+        <section class="search-card">
+            <div class="search-row">
+                <div class="search-input">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control-fs" placeholder="Search users by name, email or username...">
+                </div>
+
+                <select class="form-control-fs">
+                    <option>Department</option>
+                </select>
+
+                <select class="form-control-fs">
+                    <option>Role</option>
+                </select>
+
+                <select class="form-control-fs">
+                    <option>Status</option>
+                </select>
+
+                <select class="form-control-fs">
+                    <option>MFA</option>
+                </select>
+
+                <button class="btn-fs btn-fs-primary"> Search </button>
+                <button class="btn-fs btn-fs-outline"> Reset </button>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+            USERS TABLE
+        ========================================================== -->
+        <section class="table-card">
+            <div class="section-header">
+                <div>
+                    <h3> <i class="bi bi-people"></i> Users </h3>
+                    <p> Manage user accounts and access permissions. </p>
+                </div>
+            </div>
+        
+            <table class="table">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>MFA</th>
+                        <th>Open Cases</th>
+                        <th>Last Login</th>
+                        <th></th>
+                    </tr> 
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <div class="user-cell"> <img src="{% static 'assets/images/avatars/team1.jpg' %}" class="user-avatar"> 
+                                <div>
+                                    <strong> Raphael Ndolo </strong>
+                                    <small> raphael.ndolo@finserve.com </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td> Compliance </td>                    
+                        <td> Senior Analyst </td>
+                        <td> <span class="status-pill success"> Active </span> </td>
+                        <td> <span class="status-pill success"> Enabled </span> </td>
+                        <td> 18 </td>
+                        <td> 5 mins ago </td>
+                        <td> <a href="{% url 'users:view_user_details' %}"> <i class="bi bi-pencil-square"></i> </a> </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <div class="user-cell"> <img src="{% static 'assets/images/avatars/team2.jpg' %}" class="user-avatar"> 
+                                <div>
+                                    <strong> Raphael Ndolo </strong>
+                                    <small> raphael.ndolo@finserve.com </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td> Compliance </td>                    
+                        <td> Senior Analyst </td>
+                        <td> <span class="status-pill success"> Active </span> </td>
+                        <td> <span class="status-pill success"> Enabled </span> </td>
+                        <td> 18 </td>
+                        <td> 5 mins ago </td>
+                        <td> <a href="{% url 'users:view_user_details' %}"> <i class="bi bi-pencil-square"></i> </a> </td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <div class="user-cell"> <img src="{% static 'assets/images/avatars/team3.jpg' %}" class="user-avatar"> 
+                                <div>
+                                    <strong> Raphael Ndolo </strong>
+                                    <small> raphael.ndolo@finserve.com </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td> Compliance </td>                    
+                        <td> Senior Analyst </td>
+                        <td> <span class="status-pill success"> Active </span> </td>
+                        <td> <span class="status-pill success"> Enabled </span> </td>
+                        <td> 18 </td>
+                        <td> 5 mins ago </td>
+                        <td> <a href="{% url 'users:view_user_details' %}"> <i class="bi bi-pencil-square"></i> </a> </td>
+                    </tr>
+                </tbody>        
+            </table>        
+        </section>
+    </div>
+</main>
+{% endblock %}
+{% block js %} <script src="{% static 'assets/js/pages/user-details.js' %}"></script> {% endblock %}

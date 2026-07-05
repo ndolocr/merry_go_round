@@ -1,0 +1,394 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+{% block css %} <link rel="stylesheet" href="{% static 'assets/css/pages/create-user.css' %}"> {% endblock %}
+
+{% block content %}
+<main class="fs-main">
+    <div class="fs-container">
+        <div class="page-header">
+            <div>
+                <div class="page-breadcrumb">
+                    Administration
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Users</span>
+                </div>
+                <h1 class="page-title">Create New User</h1>
+                <p class="page-description"> Create a new user account and assign access to the platform. </p>
+            </div>
+        </div>
+
+        <section class="wizard-progress">
+            <div class="wizard-step active">        
+                <div class="wizard-circle"> 1 </div>        
+                <span> Personal </span>
+            </div>
+        
+            <div class="wizard-line"></div>
+        
+            <div class="wizard-step">
+                <div class="wizard-circle"> 2 </div>
+                <span> Employment </span>
+            </div>
+        
+            <div class="wizard-line"></div>
+        
+            <div class="wizard-step">        
+                <div class="wizard-circle"> 3 </div>
+                <span> Roles </span>
+            </div>
+        
+            <div class="wizard-line"></div>
+        
+            <div class="wizard-step">
+                <div class="wizard-circle"> 4 </div>
+                <span> Security </span>
+            </div>
+        
+            <div class="wizard-line"></div>
+        
+            <div class="wizard-step">
+                <div class="wizard-circle">5 </div>
+                <span> Review </span>        
+            </div>        
+        </section>
+        
+        <div class="wizard-content">
+            <!-- ==========================================================
+                STEP 1
+            ========================================================== -->
+
+            <div class="wizard-panel active" id="step-personal">
+
+                <div class="form-card">
+                    <h3> Personal Information </h3>
+                    <p> Basic account information. </p>
+
+                    <div class="form-grid">
+                        <div class="fs-form-group">
+                            <label class="fs-label"> First Name </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Middle Name </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Last Name </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Username </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> ID/Passport Number </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Email Address </label>
+                            <input type="email" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Phone Number </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Date Of Birth</label>
+                            <input type="date" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Gender</label>
+                            <select class="form-control-fs">
+                                <option value="M"> Male </option>
+                                <option value="F"> Female </option>
+                            </select>
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Profile Photo </label>
+                            <input type="file" class="form-control-fs">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================================
+                STEP 2 - EMPLOYMENT
+            ========================================================== -->
+            <div class="wizard-panel" id="step-employment" style="display:none;">
+                <div class="form-card">
+                    <h3> Employment Information </h3>
+                    <p> Configure the user's organisational details. </p>
+
+                    <div class="form-grid">
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Department </label>
+
+                            <select class="form-control-fs">
+                                <option>Select Department</option>
+                                <option>Compliance</option>
+                                <option>Operations</option>
+                                <option>Risk</option>
+                                <option>ICT</option>
+                                <option>Finance</option>
+                            </select>
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Job Title </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Manager </label>
+                            <select class="form-control-fs">
+                                <option>Select Manager</option> 
+                            </select>
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Office Location </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Employee Number </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Date Joined </label>
+                            <input type="date" class="form-control-fs">
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Employment Status </label>
+
+                            <select class="form-control-fs">
+                                <option>Permanent</option>
+                                <option>Contract</option>
+                                <option>Temporary</option>
+                                <option>Intern</option>
+                            </select>
+                        </div>
+
+                        <div class="fs-form-group">
+                            <label class="fs-label"> Team </label>
+                            <input type="text" class="form-control-fs">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                STEP 3 - ROLES
+            ========================================================== -->
+            <div class="wizard-panel" id="step-roles" style="display:none;">
+                <div class="form-card">        
+                    <h3>Assign Roles</h3>            
+                    <p>Select one or more roles for this user.</p>
+                    
+                    <div class="role-selection-grid">            
+                        <label class="role-selection-card">
+                            <input type="checkbox">
+                            <div class="role-selection-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+            
+                            <h5>Compliance Analyst</h5>
+                            <p> Performs customer screening and resolves matches. </p>        
+                            <small>42 Permissions</small>            
+                        </label>
+            
+                        <label class="role-selection-card">
+                            <input type="checkbox">            
+                            <div class="role-selection-icon">            
+                                <i class="bi bi-person-badge"></i>            
+                            </div>
+            
+                            <h5>Compliance Manager</h5>            
+                            <p> Reviews escalations and supervises analysts. </p>        
+                            <small>58 Permissions</small>            
+                        </label>
+            
+                        <label class="role-selection-card">            
+                            <input type="checkbox">            
+                            <div class="role-selection-icon">            
+                                <i class="bi bi-shield-lock"></i>            
+                            </div>
+            
+                            <h5>System Administrator</h5>            
+                            <p> Full administration and configuration access. </p>            
+                            <small>102 Permissions</small>            
+                        </label>            
+                    </div>            
+                </div>            
+            </div>
+
+            <!-- ==========================================================
+                STEP 4 - SECURITY
+            ========================================================== -->
+            <div class="wizard-panel" id="step-security" style="display:none;">
+                <div class="form-card">
+                    <h3> Security Configuration </h3>
+                    <p> Configure authentication and account security. </p>
+
+                    <!-- Authentication -->
+                    <div class="security-section">
+                        <h5> Authentication </h5>
+                        <div class="security-options">
+                            <label class="security-option">
+                                <input type="checkbox" checked>
+                                <div>
+                                    <strong>Enable Account</strong>
+                                    <small>User can sign in immediately.</small>
+                                </div>
+                            </label>
+
+                            <label class="security-option">
+                                <input type="checkbox" checked>
+                                <div>
+                                    <strong>Send Invitation Email</strong>
+                                    <small>Email the user with activation instructions.</small>
+                                </div>
+                            </label>
+
+                            <label class="security-option">
+                                <input type="checkbox" checked>
+                                <div>
+                                    <strong>Force Password Change</strong>
+                                    <small>User must change password on first login.</small>
+                                </div>
+                            </label>
+
+                            <label class="security-option">
+                                <input type="checkbox" checked>
+                                <div>
+                                    <strong>Enable Multi-Factor Authentication</strong>
+                                    <small>Require MFA during login.</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="security-section">
+                        <h5> Initial Password </h5>
+
+                        <div class="form-grid">
+                            <div class="fs-form-group">
+                                <label class="fs-label"> Password </label>
+                                <input type="password" class="form-control-fs">
+                            </div>
+
+                            <div class="fs-form-group">
+                                <label class="fs-label"> Confirm Password </label>
+                                <input type="password" class="form-control-fs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Session Policy -->
+                    <div class="security-section">
+                        <h5> Session Policy </h5>
+
+                        <div class="form-grid">
+                            <div class="fs-form-group">
+                                <label class="fs-label"> Maximum Concurrent Sessions </label>
+                                <select class="form-control-fs">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+
+                            <div class="fs-form-group">
+                                <label class="fs-label"> Password Expiry </label>
+                                <select class="form-control-fs">
+                                    <option>Never</option>
+                                    <option>30 Days</option>
+                                    <option>60 Days</option>
+                                    <option>90 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================================
+                STEP 5 - REVIEW
+            ========================================================== -->
+            <div class="wizard-panel" id="step-review" style="display:none;">
+                <div class="form-card">
+                    <h3> Review User Information </h3>
+                    <p> Verify the information before creating the user account. </p>
+
+                    <!-- Personal -->
+                    <div class="review-section">
+                        <h5> <i class="bi bi-person"></i> Personal Information </h5>
+                        <div class="review-grid">
+                            <div><strong>Name</strong><span id="review-name">Raphael Ndolo</span></div>
+                            <div><strong>Username</strong><span id="review-username">rndolo</span></div>
+                            <div><strong>Email</strong><span id="review-email">raphael.ndolo@finserve.com</span></div>
+                            <div><strong>Phone</strong><span id="review-phone">+254712345678</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Employment -->
+                    <div class="review-section">
+                        <h5> <i class="bi bi-building"></i> Employment </h5>
+                        <div class="review-grid">
+                            <div><strong>Department</strong><span>Compliance</span></div>
+                            <div><strong>Job Title</strong><span>Senior Compliance Analyst</span></div>
+                            <div><strong>Manager</strong><span>Jane Mwangi</span></div>
+                            <div><strong>Office</strong><span>Nairobi HQ</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Roles -->
+                    <div class="review-section">
+                        <h5> <i class="bi bi-person-badge"></i> Assigned Roles </h5>
+                        <div class="review-badges">
+                            <span class="role-badge">Compliance Analyst</span>
+                            <span class="role-badge">PEP Reviewer</span>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="review-section">
+                        <h5> <i class="bi bi-shield-lock"></i> Security </h5>
+                        <div class="review-checklist">
+                            <div><i class="bi bi-check-circle-fill"></i> Account Enabled</div>
+                            <div><i class="bi bi-check-circle-fill"></i> Invitation Email</div>
+                            <div><i class="bi bi-check-circle-fill"></i> MFA Enabled</div>
+                            <div><i class="bi bi-check-circle-fill"></i> Force Password Change</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="wizard-footer">
+            <button id="btnPrevious" class="btn-fs btn-fs-outline btn-previous"> <i class="bi bi-arrow-left"></i> Previous </button>
+            <div class="wizard-actions">                
+                <button id="btnNext" class="btn-fs btn-fs-primary btn-next"> Next <i class="bi bi-arrow-right"></i> </button>                    
+                <button id="btnCreate" class="btn-fs btn-fs-success" style="display:none;"> <i class="bi bi-check-circle"></i> Create User </button>                
+            </div>                
+        </section>
+
+    </div>
+
+</main>
+{% endblock %}
+{% block js %} <script src="{% static 'assets/js/pages/create-user.js' %}"></script> {% endblock %}
