@@ -22,14 +22,15 @@
         <link rel="stylesheet" href="{% static 'assets/css/components/cards.css' %}">
         <link rel="stylesheet" href="{% static 'assets/css/components/forms.css' %}">
         <link rel="stylesheet" href="{% static 'assets/css/components/tables.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/components/kpi-cards.css' %}">
 
         <!-- Layout -->
         <link rel="stylesheet" href="{% static 'assets/css/layout/layout.css' %}">
         <link rel="stylesheet" href="{% static 'assets/css/layout/sidebar.css' %}">
         <link rel="stylesheet" href="{% static 'assets/css/layout/navbar.css' %}">
 
-        <!-- Dashboard -->
-        <link rel="stylesheet" href="{% static 'assets/css/pages/dashboard.css' %}">
+        <!-- Page Specific CSS -->
+         {% block css %} {% endblock %}        
     </head>
 
     <body>
@@ -40,7 +41,7 @@
 
                 <div class="sidebar-menu">
                     <div class="sidebar-title"> Main Menu</div>
-                    <a href="#" class="sidebar-link active"> <i class="bi bi-grid-fill"></i> <span>Dashboard</span></a>
+                    <a href="{% url 'dashboard:dashboard' %}" class="sidebar-link active"> <i class="bi bi-grid-fill"></i> <span>Dashboard</span></a>
 
                     <div class="sidebar-title"> Contributions </div>
                     <a href="#" class="sidebar-link"> <i class="bi bi-body-text"></i> <span>View all</span> </a>
@@ -49,7 +50,7 @@
                     <a href="#" class="sidebar-link"> <i class="bi bi-cash-coin"></i> <span>Group Balance</span> </a>
 
                     <div class="sidebar-title"> Administration </div>
-                    <a href="#" class="sidebar-link"> <i class="bi bi-people-fill"></i> <span>Users</span> </a>
+                    <a href="{% url 'users:view_all' %}" class="sidebar-link"> <i class="bi bi-people-fill"></i> <span>Users</span> </a>
                     <a href="#" class="sidebar-link"> <i class="bi bi-shield-lock"></i> <span>Roles & Permissions</span> </a>
                     <a href="#" class="sidebar-link"> <i class="bi bi-journal-text"></i> <span>Audit Logs</span> </a>
                     <a href="#" class="sidebar-link"> <i class="bi bi-gear"></i> <span>System Settings</span> </a>
@@ -77,7 +78,7 @@
                         <button class="nav-icon"> <i class="bi bi-bell"></i> </button>
                         <button class="nav-icon"> <i class="bi bi-gear"></i> </button>
                         <div class="user-profile">
-                            <img src="{% static 'assets/images/avatar.png' %}" alt="User">
+                            <img src="{% static 'assets/images/avatars/download.png' %}" alt="User">
                             <div>
                                 <strong> Raphael Ndolo </strong>
                                 <small> Admin </small>
@@ -93,10 +94,8 @@
             <!-- ========================================== END MAIN CONTENT =========================================== -->
         </div>
         
-        <script src="{% static 'assets/js/vendor/jquery/jquery-3.7.1.min.js' %}"></script>
-        <script src="{% static 'assets/js/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
-        <script src="{% static 'assets/js/vendor/chartjs/chart.umd.min.js' %}"></script>
-        <script src="{% static 'assets/js/dashboard.js' %}"></script>
-
+        <script src="{% static 'assets/js/vendor/jquery-4.0.0.min.js' %}"></script>
+        <script src="{% static 'assets/js/bootstrap/bootstrap.bundle.min.js' %}"></script>
+        {% block js %} {% endblock %}
     </body>
 </html>

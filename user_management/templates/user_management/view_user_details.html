@@ -1,0 +1,1454 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+{% block css %} <link rel="stylesheet" href="{% static 'assets/css/pages/view-user-details.css' %}"> {% endblock %}
+
+{% block content %}
+<main class="fs-main">
+    <div class="fs-container">
+        <div class="page-header">
+            <div>
+                <div class="page-breadcrumb">
+                    Administration
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Users</span>
+                </div>
+                <h1 class="page-title">Raphael Ndolo</h1>
+                <p class="page-description"> View and manage user account information, security settings, roles and permissions. </p>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+            USER HERO
+        ========================================================== -->
+
+        <section class="user-hero">
+
+            <div class="user-profile-header">
+
+                <div class="user-avatar-large">
+
+                    <img src="{% static 'assets/images/avatars/download.png' %}" class="user-avatar">
+
+                </div>
+
+                <div class="user-profile-info">
+
+                    <h2>
+
+                        Raphael Ndolo
+
+                    </h2>
+
+                    <p>
+
+                        Senior Compliance Analyst
+
+                    </p>
+
+                    <div class="user-meta">
+
+                        <span>
+
+                            <i class="bi bi-building"></i>
+
+                            Compliance
+
+                        </span>
+
+                        <span>
+
+                            <i class="bi bi-circle-fill text-success"></i>
+
+                            Active
+
+                        </span>
+
+                        <span>
+
+                            <i class="bi bi-shield-lock"></i>
+
+                            MFA Enabled
+
+                        </span>
+
+                        <span>
+
+                            <i class="bi bi-clock"></i>
+
+                            Today 09:42
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn-fs btn-fs-outline">
+
+                    Edit User
+
+                </button>
+
+                <button class="btn-fs btn-fs-outline">
+
+                    Reset Password
+
+                </button>
+
+                <button class="btn-fs btn-fs-primary">
+
+                    Lock Account
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================================
+            CASE PROGRESS
+        ========================================================== -->
+        <!-- <section class="case-progress-card">
+            <div class="progress-header">
+                <div> 
+                    <h5> Resolution Progress </h5>
+                    <small> 1 of 2 matches investigated </small>
+                </div>
+                <strong> 50% </strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:50%;"> </div>
+            </div>
+        </section> -->
+
+        <!-- ==========================================================
+            User SUMMARY
+        ========================================================== -->
+
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+        
+                <div class="kpi-icon primary">
+        
+                    <i class="bi bi-folder2-open"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>18</h3>
+        
+                    <span>Open Cases</span>
+        
+                </div>
+        
+            </div>
+        
+            <div class="kpi-card">
+        
+                <div class="kpi-icon success">
+        
+                    <i class="bi bi-check-circle"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>142</h3>
+        
+                    <span>Resolved Cases</span>
+        
+                </div>
+        
+            </div>
+        
+            <div class="kpi-card">
+        
+                <div class="kpi-icon warning">
+        
+                    <i class="bi bi-clock-history"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>24m</h3>
+        
+                    <span>Avg Resolution</span>
+        
+                </div>
+        
+            </div>
+        
+            <div class="kpi-card">
+        
+                <div class="kpi-icon secondary">
+        
+                    <i class="bi bi-person-badge"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>3</h3>
+        
+                    <span>Roles</span>
+        
+                </div>
+        
+            </div>
+        
+            <div class="kpi-card">
+        
+                <div class="kpi-icon info">
+        
+                    <i class="bi bi-shield-check"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>42</h3>
+        
+                    <span>Permissions</span>
+        
+                </div>
+        
+            </div>
+        
+            <div class="kpi-card">
+        
+                <div class="kpi-icon danger">
+        
+                    <i class="bi bi-calendar-event"></i>
+        
+                </div>
+        
+                <div class="kpi-content">
+        
+                    <h3>Today</h3>
+        
+                    <span>Last Login</span>
+        
+                </div>
+        
+            </div>
+        
+        </section>
+
+        <!-- ==========================================================
+            CASE TABS
+        ========================================================== -->
+        <section class="case-tabs-card">
+
+            <div class="case-tabs">
+        
+                <button class="case-tab active" data-tab="profile-panel">
+        
+                    <i class="bi bi-person"></i>
+        
+                    Profile
+        
+                </button>
+        
+                <button class="case-tab" data-tab="roles-panel">
+        
+                    <i class="bi bi-person-badge"></i>
+        
+                    Roles
+        
+                </button>
+        
+                <button class="case-tab" data-tab="permissions-panel">
+        
+                    <i class="bi bi-shield-lock"></i>
+        
+                    Permissions
+        
+                </button>
+        
+                <button class="case-tab" data-tab="security-panel">
+        
+                    <i class="bi bi-key"></i>
+        
+                    Security
+        
+                </button>
+        
+                <button class="case-tab" data-tab="cases-panel">
+        
+                    <i class="bi bi-folder2-open"></i>
+        
+                    Assigned Cases
+        
+                </button>
+        
+                <button class="case-tab" data-tab="activity-panel">
+        
+                    <i class="bi bi-clock-history"></i>
+        
+                    Activity
+        
+                </button>
+        
+            </div>
+        
+        </section>
+
+        <section class="case-tab-content">
+
+            <!-- ==========================================
+                PROFILE
+            =========================================== -->
+        
+            <div id="profile-panel">
+                <div class="details-grid">
+
+                    <!-- ==========================================
+                        PERSONAL INFORMATION
+                    =========================================== -->
+                
+                    <section class="details-card">
+                
+                        <div class="section-header">
+                
+                            <div>
+                
+                                <h3>
+                
+                                    <i class="bi bi-person"></i>
+                
+                                    Personal Information
+                
+                                </h3>
+                
+                                <p>
+                
+                                    Basic user information.
+                
+                                </p>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="details-list">
+                
+                            <div class="detail-row">
+                
+                                <label>Full Name</label>
+                
+                                <span>Raphael Ndolo</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Username</label>
+                
+                                <span>rndolo</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Email</label>
+                
+                                <span>raphael.ndolo@finserve.com</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Phone</label>
+                
+                                <span>+254 712 345678</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Employee Number</label>
+                
+                                <span>EMP00145</span>
+                
+                            </div>
+                
+                        </div>
+                
+                    </section>
+                
+                    <!-- ==========================================
+                        EMPLOYMENT
+                    =========================================== -->
+                
+                    <section class="details-card">
+                
+                        <div class="section-header">
+                
+                            <div>
+                
+                                <h3>
+                
+                                    <i class="bi bi-building"></i>
+                
+                                    Employment Information
+                
+                                </h3>
+                
+                                <p>
+                
+                                    Organisation details.
+                
+                                </p>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="details-list">
+                
+                            <div class="detail-row">
+                
+                                <label>Department</label>
+                
+                                <span>Compliance</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Job Title</label>
+                
+                                <span>Senior Compliance Analyst</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Manager</label>
+                
+                                <span>Jane Mwangi</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Office</label>
+                
+                                <span>Nairobi HQ</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Date Joined</label>
+                
+                                <span>15 Jan 2024</span>
+                
+                            </div>
+                
+                        </div>
+                
+                    </section>
+                
+                </div>
+            </div>
+        
+            <!-- ==========================================
+                ROLES
+            =========================================== -->
+        
+            <div id="roles-panel" style="display:none;">
+                <section class="details-card">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-person-badge"></i>
+                
+                                Assigned Roles
+                
+                            </h3>
+                
+                            <p>
+                
+                                Roles currently assigned to this user.
+                
+                            </p>
+                
+                        </div>
+                
+                        <button class="btn-fs btn-fs-primary">
+                
+                            <i class="bi bi-plus-lg"></i>
+                
+                            Assign Role
+                
+                        </button>
+                
+                    </div>
+                
+                    <div class="role-grid">
+                
+                        <!-- Role -->
+                
+                        <div class="role-item">
+                
+                            <div class="role-icon">
+                
+                                <i class="bi bi-shield-check"></i>
+                
+                            </div>
+                
+                            <div class="role-info">
+                
+                                <h5>
+                
+                                    Senior Compliance Analyst
+                
+                                </h5>
+                
+                                <p>
+                
+                                    Responsible for reviewing screening matches
+                                    and approving investigations.
+                
+                                </p>
+                
+                                <small>
+                
+                                    42 Permissions
+                
+                                </small>
+                
+                            </div>
+                
+                            <button class="btn-fs btn-fs-outline btn-sm">
+                
+                                Remove
+                
+                            </button>
+                
+                        </div>
+                
+                        <!-- Role -->
+                
+                        <div class="role-item">
+                
+                            <div class="role-icon">
+                
+                                <i class="bi bi-search"></i>
+                
+                            </div>
+                
+                            <div class="role-info">
+                
+                                <h5>
+                
+                                    Name Screening
+                
+                                </h5>
+                
+                                <p>
+                
+                                    Can initiate customer screenings.
+                
+                                </p>
+                
+                                <small>
+                
+                                    18 Permissions
+                
+                                </small>
+                
+                            </div>
+                
+                            <button class="btn-fs btn-fs-outline btn-sm">
+                
+                                Remove
+                
+                            </button>
+                
+                        </div>
+                
+                    </div>
+                
+                </section>
+            </div>
+        
+            <!-- ==========================================
+                PERMISSIONS
+            =========================================== -->
+        
+            <div id="permissions-panel" style="display:none;">
+                <section class="details-card">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-shield-lock"></i>
+                
+                                Effective Permissions
+                
+                            </h3>
+                
+                            <p>
+                
+                                Permissions granted through assigned roles.
+                
+                            </p>
+                
+                        </div>
+                
+                    </div>
+                
+                    <!-- Screening -->
+                
+                    <div class="permission-group">
+                
+                        <h5>
+                
+                            <i class="bi bi-search"></i>
+                
+                            Screening
+                
+                        </h5>
+                
+                        <div class="permission-list">
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Perform Name Screening
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Perform Entity Screening
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Perform Batch Screening
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                View Screening History
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Delete Screening Requests
+                
+                            </label>
+                
+                        </div>
+                
+                    </div>
+                
+                    <!-- Case Management -->
+                
+                    <div class="permission-group">
+                
+                        <h5>
+                
+                            <i class="bi bi-folder2-open"></i>
+                
+                            Case Management
+                
+                        </h5>
+                
+                        <div class="permission-list">
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                View Cases
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Assign Cases
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Close Cases
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                Export Cases
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Delete Cases
+                
+                            </label>
+                
+                        </div>
+                
+                    </div>
+                
+                    <!-- Administration -->
+                
+                    <div class="permission-group">
+                
+                        <h5>
+                
+                            <i class="bi bi-gear"></i>
+                
+                            Administration
+                
+                        </h5>
+                
+                        <div class="permission-list">
+                
+                            <label>
+                
+                                <input type="checkbox" checked disabled>
+                
+                                View Users
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Create Users
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Delete Users
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Manage Roles
+                
+                            </label>
+                
+                            <label>
+                
+                                <input type="checkbox" disabled>
+                
+                                Configure System
+                
+                            </label>
+                
+                        </div>
+                
+                    </div>
+                
+                </section>
+            </div>
+        
+            <!-- ==========================================
+                SECURITY
+            =========================================== -->
+        
+            <div id="security-panel" style="display:none;">
+                <section class="details-grid">
+
+                    <!-- ==========================================================
+                        AUTHENTICATION
+                    ========================================================== -->
+                
+                    <section class="details-card">
+                
+                        <div class="section-header">
+                
+                            <div>
+                
+                                <h3>
+                
+                                    <i class="bi bi-shield-lock"></i>
+                
+                                    Authentication
+                
+                                </h3>
+                
+                                <p>
+                
+                                    Password and multi-factor authentication settings.
+                
+                                </p>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="details-list">
+                
+                            <div class="detail-row">
+                
+                                <label>Password Status</label>
+                
+                                <span class="status-pill success">
+                
+                                    Active
+                
+                                </span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Last Password Change</label>
+                
+                                <span>24 Jun 2026</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Password Expiry</label>
+                
+                                <span>22 Sep 2026</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Multi-Factor Authentication</label>
+                
+                                <span class="status-pill success">
+                
+                                    Enabled
+                
+                                </span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>MFA Method</label>
+                
+                                <span>Authenticator App</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Recovery Email</label>
+                
+                                <span>raphael.ndolo@finserve.com</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Failed Login Attempts</label>
+                
+                                <span>0</span>
+                
+                            </div>
+                
+                        </div>
+                
+                    </section>
+                
+                    <!-- ==========================================================
+                        ACCOUNT STATUS
+                    ========================================================== -->
+                
+                    <section class="details-card">
+                
+                        <div class="section-header">
+                
+                            <div>
+                
+                                <h3>
+                
+                                    <i class="bi bi-person-lock"></i>
+                
+                                    Account Status
+                
+                                </h3>
+                
+                                <p>
+                
+                                    Current security status of the account.
+                
+                                </p>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="details-list">
+                
+                            <div class="detail-row">
+                
+                                <label>Account Status</label>
+                
+                                <span class="status-pill success">
+                
+                                    Active
+                
+                                </span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Account Locked</label>
+                
+                                <span>No</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Last Login</label>
+                
+                                <span>Today 09:42</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Last IP Address</label>
+                
+                                <span>10.15.8.24</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Browser</label>
+                
+                                <span>Chrome 139</span>
+                
+                            </div>
+                
+                            <div class="detail-row">
+                
+                                <label>Operating System</label>
+                
+                                <span>macOS</span>
+                
+                            </div>
+                
+                        </div>
+                
+                    </section>
+                
+                </section>
+
+                <section class="details-card mt-4">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-laptop"></i>
+                
+                                Active Sessions
+                
+                            </h3>
+                
+                            <p>
+                
+                                Devices currently signed in.
+                
+                            </p>
+                
+                        </div>
+                
+                    </div>
+                
+                    <table class="fs-table">
+                
+                        <thead>
+                
+                            <tr>
+                
+                                <th>Device</th>
+                
+                                <th>Location</th>
+                
+                                <th>IP Address</th>
+                
+                                <th>Last Activity</th>
+                
+                                <th></th>
+                
+                            </tr>
+                
+                        </thead>
+                
+                        <tbody>
+                
+                            <tr>
+                
+                                <td>Chrome on macOS</td>
+                
+                                <td>Nairobi</td>
+                
+                                <td>10.15.8.24</td>
+                
+                                <td>2 mins ago</td>
+                
+                                <td>
+                
+                                    <button class="btn-fs btn-fs-outline btn-sm">
+                
+                                        Terminate
+                
+                                    </button>
+                
+                                </td>
+                
+                            </tr>
+                
+                        </tbody>
+                
+                    </table>
+                
+                </section>
+
+                <section class="details-card mt-4">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-tools"></i>
+                
+                                Security Actions
+                
+                            </h3>
+                
+                            <p>
+                
+                                Administrative actions available for this account.
+                
+                            </p>
+                
+                        </div>
+                
+                    </div>
+                
+                    <div class="page-actions">
+                
+                        <button class="btn-fs btn-fs-primary">
+                
+                            Reset Password
+                
+                        </button>
+                
+                        <button class="btn-fs btn-fs-outline">
+                
+                            Unlock Account
+                
+                        </button>
+                
+                        <button class="btn-fs btn-fs-outline">
+                
+                            Force Logout
+                
+                        </button>
+                
+                        <button class="btn-fs btn-fs-outline">
+                
+                            Disable MFA
+                
+                        </button>
+                
+                    </div>
+                
+                </section>
+            </div>
+        
+            <!-- ==========================================
+                ASSIGNED CASES
+            =========================================== -->
+        
+            <div id="cases-panel" style="display:none;">
+                <section class="details-card">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-folder2-open"></i>
+                
+                                Assigned Cases
+                
+                            </h3>
+                
+                            <p>
+                
+                                Cases currently assigned to this user.
+                
+                            </p>
+                
+                        </div>
+                
+                        <button class="btn-fs btn-fs-outline">
+                
+                            <i class="bi bi-funnel"></i>
+                
+                            Filter
+                
+                        </button>
+                
+                    </div>
+                
+                    <!-- Case Summary -->
+                
+                    <div class="mini-kpi-grid">
+                
+                        <div class="mini-kpi">
+                
+                            <h3>18</h3>
+                
+                            <span>Open</span>
+                
+                        </div>
+                
+                        <div class="mini-kpi">
+                
+                            <h3>142</h3>
+                
+                            <span>Resolved</span>
+                
+                        </div>
+                
+                        <div class="mini-kpi">
+                
+                            <h3>3</h3>
+                
+                            <span>Escalated</span>
+                
+                        </div>
+                
+                    </div>
+                
+                    <table class="fs-table">
+                
+                        <thead>
+                
+                            <tr>
+                
+                                <th>Case No</th>
+                
+                                <th>Customer</th>
+                
+                                <th>Risk</th>
+                
+                                <th>Status</th>
+                
+                                <th>Assigned</th>
+                
+                                <th width="120">Action</th>
+                
+                            </tr>
+                
+                        </thead>
+                
+                        <tbody>
+                
+                            <tr>
+                
+                                <td>NS24070101</td>
+                
+                                <td>John Doe</td>
+                
+                                <td>
+                
+                                    <span class="risk-pill high">
+                
+                                        High
+                
+                                    </span>
+                
+                                </td>
+                
+                                <td>
+                
+                                    <span class="status-pill pending">
+                
+                                        Pending
+                
+                                    </span>
+                
+                                </td>
+                
+                                <td>Today</td>
+                
+                                <td>
+                
+                                    <button class="btn-fs btn-fs-primary btn-sm">
+                
+                                        View
+                
+                                    </button>
+                
+                                </td>
+                
+                            </tr>
+                
+                            <tr>
+                
+                                <td>NS24070095</td>
+                
+                                <td>Mary Wanjiku</td>
+                
+                                <td>
+                
+                                    <span class="risk-pill medium">
+                
+                                        Medium
+                
+                                    </span>
+                
+                                </td>
+                
+                                <td>
+                
+                                    <span class="status-pill review">
+                
+                                        Review
+                
+                                    </span>
+                
+                                </td>
+                
+                                <td>Yesterday</td>
+                
+                                <td>
+                
+                                    <button class="btn-fs btn-fs-primary btn-sm">
+                
+                                        View
+                
+                                    </button>
+                
+                                </td>
+                
+                            </tr>
+                
+                        </tbody>
+                
+                    </table>
+                
+                </section>
+            </div>
+        
+            <!-- ==========================================
+                ACTIVITY
+            =========================================== -->
+        
+            <div id="activity-panel" style="display:none;">
+                <section class="details-card">
+
+                    <div class="section-header">
+                
+                        <div>
+                
+                            <h3>
+                
+                                <i class="bi bi-clock-history"></i>
+                
+                                Activity Timeline
+                
+                            </h3>
+                
+                            <p>
+                
+                                Recent activities performed by this user.
+                
+                            </p>
+                
+                        </div>
+                
+                    </div>
+                
+                    <div class="activity-timeline">
+                
+                        <div class="timeline-item">
+                
+                            <div class="timeline-icon success">
+                
+                                <i class="bi bi-box-arrow-in-right"></i>
+                
+                            </div>
+                
+                            <div class="timeline-content">
+                
+                                <h5>
+                
+                                    Logged into the system
+                
+                                </h5>
+                
+                                <p>
+                
+                                    Today • 09:42
+                
+                                </p>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="timeline-item">
+                
+                            <div class="timeline-icon primary">
+                
+                                <i class="bi bi-search"></i>
+                
+                            </div>
+                
+                            <div class="timeline-content">
+                
+                                <h5>
+                
+                                    Completed Name Screening
+                
+                                </h5>
+                
+                                <p>
+                
+                                    Customer: John Doe
+                
+                                </p>
+                
+                                <small>
+                
+                                    Today • 10:05
+                
+                                </small>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="timeline-item">
+                
+                            <div class="timeline-icon warning">
+                
+                                <i class="bi bi-folder-check"></i>
+                
+                            </div>
+                
+                            <div class="timeline-content">
+                
+                                <h5>
+                
+                                    Closed Case NS24070101
+                
+                                </h5>
+                
+                                <p>
+                
+                                    False Positive
+                
+                                </p>
+                
+                                <small>
+                
+                                    Today • 10:18
+                
+                                </small>
+                
+                            </div>
+                
+                        </div>
+                
+                        <div class="timeline-item">
+                
+                            <div class="timeline-icon secondary">
+                
+                                <i class="bi bi-key"></i>
+                
+                            </div>
+                
+                            <div class="timeline-content">
+                
+                                <h5>
+                
+                                    Password Changed
+                
+                                </h5>
+                
+                                <small>
+                
+                                    Yesterday • 14:33
+                
+                                </small>
+                
+                            </div>
+                
+                        </div>
+                
+                    </div>
+                
+                </section>
+            </div>
+        
+        </section>
+        
+
+    </div>
+
+</main>
+{% endblock %}
+{% block js %} <script src="{% static 'assets/js/pages/view-user-details.js' %}"></script> {% endblock %}

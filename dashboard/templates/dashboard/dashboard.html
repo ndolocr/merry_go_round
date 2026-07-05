@@ -1,5 +1,7 @@
 {% extends 'layout/base.html' %}
+{% load static %}
 
+{% block css %} <link rel="stylesheet" href="{% static 'assets/css/pages/dashboard.css' %}"> {% endblock %}
 {% block content %}
 <!-- ====================================== BEGIN MAIN PAGE ======================================= -->
 <main class="fs-main">
@@ -372,5 +374,7 @@
         <!-- ===================================================== END DASHBOARD WIDGETS ====================================================== -->
     </div>
 </main>
-<!-- ====================================== BEGIN MAIN PAGE ======================================= -->
+<!-- ====================================== END MAIN PAGE ======================================= -->
+
+{% block js %} <script src="{% static 'assets/js/dashboard.js' %}"></script> {% endblock %}
  {% endblock %}
